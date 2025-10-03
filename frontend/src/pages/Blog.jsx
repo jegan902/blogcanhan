@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Calendar, Clock, ArrowRight, Filter } from 'lucide-react';
-import { blogPosts, categories, getPostsByCategory, searchPosts } from '../data/mock';
+import { useBlog } from '../context/BlogContext';
 
 export const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
