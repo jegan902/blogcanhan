@@ -143,7 +143,7 @@ export const BlogPost = () => {
           <header className="mb-12">
             <div className="flex items-center space-x-2 mb-4">
               <span className="px-3 py-1 bg-[#3f4816] text-[#d9fb06] text-sm font-medium rounded-full">
-                {post.category}
+                {post.category_id === 'fe054138-aaf7-491c-9b55-600a5f8afabb' ? 'JavaScript' : 'Java'}
               </span>
             </div>
             
