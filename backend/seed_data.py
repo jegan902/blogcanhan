@@ -15,7 +15,7 @@ async def seed_data():
             id=str(uuid.uuid4()),
             username="admin",
             email="admin@blog.com",
-            hashed_password=get_password_hash("admin123"),
+            hashed_password=get_password_hash("admin"),
             full_name="Nguyễn Ngọc Hưng",
             bio="Tôi là sinh viên đam mê lập trình với kinh nghiệm cơ bản về Java và JavaScript. Trang blog này là nơi tôi chia sẻ những kiến thức đã học được về lập trình mạng và phát triển ứng dụng.",
             github="Jegan902",
