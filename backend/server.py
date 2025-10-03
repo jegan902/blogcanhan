@@ -205,7 +205,7 @@ async def get_blog_posts(
         } for post in posts
     ]
 
-@api_router.get("/posts/{post_slug}", response_model=BlogPostSchema)
+@api_router.get("/posts/{post_slug}")
 async def get_blog_post(post_slug: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(
         select(BlogPost).where(BlogPost.slug == post_slug)
