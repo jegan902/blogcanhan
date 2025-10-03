@@ -4,24 +4,32 @@ import { Search, Calendar, Clock, ArrowRight, Filter } from 'lucide-react';
 import { useBlog } from '../context/BlogContext';
 
 export const Blog = () => {
+  const { posts, categories, loading, fetchPosts } = useBlog();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
 
   const filteredPosts = useMemo(() => {
-    let posts = getPostsByCategory(selectedCategory);
+    if (!posts) return [];
     
-    if (searchQuery) {
-      const searchResults = searchPosts(searchQuery);
-      if (selectedCategory !== 'all') {
-        posts = searchResults.filter(post => post.category === selectedCategory);
-      } else {
-        posts = searchResults;
-      }
+    let filtered = posts;
+    
+    // Filter by category
+    if (selectedCategory !== 'all') {
+      filtered = filtered.filter(post => post.category_id === selectedCategory);
     }
     
-    return posts.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
-  }, [selectedCategory, searchQuery]);
+    // Filter by search query
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(post => 
+        post.title.toLowerCase().includes(query) ||
+        post.excerpt.toLowerCase().includes(query)
+      );
+    }
+    
+    return filtered.sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+  }, [posts, selectedCategory, searchQuery]);
 
   const handleSearchChange = (e) => {
     setSearchQuery(e.target.value);
