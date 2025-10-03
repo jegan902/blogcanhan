@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, Clock, ArrowLeft, Tag, User } from 'lucide-react';
-import { getPostBySlug, profileData } from '../data/mock';
+import { useBlog } from '../context/BlogContext';
 
 export const BlogPost = () => {
   const { slug } = useParams();
