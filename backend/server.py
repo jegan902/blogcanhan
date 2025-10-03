@@ -157,7 +157,7 @@ async def create_tag(
     return db_tag
 
 # Blog post endpoints
-@api_router.get("/posts", response_model=List[BlogPostList])
+@api_router.get("/posts")
 async def get_blog_posts(
     skip: int = 0,
     limit: int = 100,
@@ -166,9 +166,8 @@ async def get_blog_posts(
     published_only: bool = True,
     db: AsyncSession = Depends(get_db)
 ):
-    query = select(BlogPost).options(
-        # Load relationships
-    )
+    # Simple query without complex relationships for now
+    query = select(BlogPost)
     
     if published_only:
         query = query.where(BlogPost.is_published == True)
@@ -188,7 +187,23 @@ async def get_blog_posts(
     
     result = await db.execute(query)
     posts = result.scalars().all()
-    return posts
+    
+    # Return simplified data structure
+    return [
+        {
+            "id": post.id,
+            "title": post.title,
+            "slug": post.slug,
+            "excerpt": post.excerpt,
+            "category_id": post.category_id,
+            "view_count": post.view_count,
+            "like_count": post.like_count,
+            "comment_count": post.comment_count,
+            "reading_time": post.reading_time,
+            "created_at": post.created_at,
+            "published_at": post.published_at
+        } for post in posts
+    ]
 
 @api_router.get("/posts/{post_slug}", response_model=BlogPostSchema)
 async def get_blog_post(post_slug: str, db: AsyncSession = Depends(get_db)):
