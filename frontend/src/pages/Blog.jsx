@@ -35,6 +35,14 @@ export const Blog = () => {
     setSearchQuery(e.target.value);
   };
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#1a1c1b] flex items-center justify-center">
+        <div className="text-[#d9fb06] text-xl">Đang tải...</div>
+      </div>
+    );
+  }
+
   const clearFilters = () => {
     setSelectedCategory('all');
     setSearchQuery('');
