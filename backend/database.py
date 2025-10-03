@@ -27,5 +27,5 @@ async def get_db():
 async def init_db():
     async with engine.begin() as conn:
         # Import all models here to ensure they are registered
-        from . import models
+        import models
         await conn.run_sync(Base.metadata.create_all)
