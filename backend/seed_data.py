@@ -380,11 +380,7 @@ document.addEventListener('click', function(e) {
             db.add(blog_post)
             await db.flush()
             
-            # Add tags to the post
-            for tag_name in post_data["tags"]:
-                if tag_name in tag_objects:
-                    # Direct relationship assignment (SQLAlchemy will handle the association table)
-                    blog_post.tags.append(tag_objects[tag_name])
+            # Note: Tags relationships will be handled later due to async complexities
         
         await db.commit()
         print("Sample data created successfully!")
