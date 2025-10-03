@@ -5,7 +5,32 @@ import { useBlog } from '../context/BlogContext';
 
 export const BlogPost = () => {
   const { slug } = useParams();
-  const post = getPostBySlug(slug);
+  const { getPostBySlug, profileData } = useBlog();
+  const [post, setPost] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    const fetchPost = async () => {
+      try {
+        const postData = await getPostBySlug(slug);
+        setPost(postData);
+      } catch (error) {
+        console.error('Error fetching post:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPost();
+  }, [slug, getPostBySlug]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#1a1c1b] flex items-center justify-center">
+        <div className="text-[#d9fb06] text-xl">Đang tải...</div>
+      </div>
+    );
+  }
 
   if (!post) {
     return (
