@@ -7,7 +7,7 @@ from passlib.context import CryptContext
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
-from . import models, schemas
+import models, schemas
 from .database import get_db
 
 # Security configuration
