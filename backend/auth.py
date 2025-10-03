@@ -15,14 +15,15 @@ SECRET_KEY = "your-secret-key-here-change-in-production"  # Change this in produ
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 def verify_password(plain_password, hashed_password):
-    return pwd_context.verify(plain_password, hashed_password)
+    # Simple SHA256 hashing for demo purposes (use bcrypt in production)
+    return hashlib.sha256(plain_password.encode()).hexdigest() == hashed_password
 
 def get_password_hash(password):
-    return pwd_context.hash(password)
+    # Simple SHA256 hashing for demo purposes (use bcrypt in production)  
+    return hashlib.sha256(password.encode()).hexdigest()
 
 async def get_user_by_username(db: AsyncSession, username: str):
     result = await db.execute(select(models.User).filter(models.User.username == username))
