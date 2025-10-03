@@ -158,7 +158,7 @@ export const BlogPost = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <Calendar className="w-4 h-4" />
-                <span>{new Date(post.publishedAt).toLocaleDateString('vi-VN', {
+                <span>{new Date(post.published_at).toLocaleDateString('vi-VN', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric'
@@ -166,7 +166,7 @@ export const BlogPost = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <Clock className="w-4 h-4" />
-                <span>{post.readingTime} phút đọc</span>
+                <span>{post.reading_time} phút đọc</span>
               </div>
             </div>
 
