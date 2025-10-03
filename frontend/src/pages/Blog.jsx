@@ -183,15 +183,15 @@ export const Blog = () => {
                       <div className="flex items-center space-x-4">
                         <span className="flex items-center">
                           <Calendar className="w-4 h-4 mr-1" />
-                          {new Date(post.publishedAt).toLocaleDateString('vi-VN')}
+                          {new Date(post.published_at).toLocaleDateString('vi-VN')}
                         </span>
                         <span className="flex items-center">
                           <Clock className="w-4 h-4 mr-1" />
-                          {post.readingTime} phút
+                          {post.reading_time} phút
                         </span>
                       </div>
                       <span className="px-2 py-1 bg-[#3f4816] text-[#d9fb06] text-xs rounded-full">
-                        {post.category}
+                        {post.category_id === 'fe054138-aaf7-491c-9b55-600a5f8afabb' ? 'JavaScript' : 'Java'}
                       </span>
                     </div>
 
