@@ -1,10 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Code, BookOpen, Users } from 'lucide-react';
-import { profileData, blogPosts } from '../data/mock';
+import { useBlog } from '../context/BlogContext';
 
 export const Home = () => {
-  const recentPosts = blogPosts.slice(0, 3);
+  const { posts, profileData, loading } = useBlog();
+  const recentPosts = posts.slice(0, 3);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#1a1c1b] flex items-center justify-center">
+        <div className="text-[#d9fb06] text-xl">Đang tải...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#1a1c1b]">
@@ -106,10 +115,10 @@ export const Home = () => {
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <span className="px-3 py-1 bg-[#3f4816] text-[#d9fb06] text-xs font-medium rounded-full uppercase">
-                      {post.category}
+                      {post.category_id === 'fe054138-aaf7-491c-9b55-600a5f8afabb' ? 'JavaScript' : 'Java'}
                     </span>
                     <span className="text-[#888680] text-xs">
-                      {post.readingTime} phút đọc
+                      {post.reading_time} phút đọc
                     </span>
                   </div>
                   <h4 className="heading-5 text-xl font-semibold text-[#d9fb06] mb-3 group-hover:text-[#888680] transition-colors duration-300">
@@ -120,7 +129,7 @@ export const Home = () => {
                   </p>
                   <div className="flex items-center justify-between">
                     <span className="text-[#888680] text-xs">
-                      {new Date(post.publishedAt).toLocaleDateString('vi-VN')}
+                      {new Date(post.published_at).toLocaleDateString('vi-VN')}
                     </span>
                     <Link
                       to={`/blog/${post.slug}`}
@@ -152,7 +161,7 @@ export const Home = () => {
           <div className="text-center p-8" data-testid="stat-posts">
             <Code className="w-12 h-12 text-[#d9fb06] mx-auto mb-4" />
             <h4 className="heading-4 text-2xl font-bold text-[#d9fb06] mb-2">
-              {blogPosts.length}+
+              {posts.length}+
             </h4>
             <p className="body-small text-[#888680]">Bài viết lập trình</p>
           </div>
