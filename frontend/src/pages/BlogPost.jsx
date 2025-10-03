@@ -170,18 +170,11 @@ export const BlogPost = () => {
               </div>
             </div>
 
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-8">
-              {post.tags.map((tag, index) => (
-                <span
-                  key={index}
-                  className="inline-flex items-center px-3 py-1 bg-[#302f2c] text-[#888680] text-sm rounded-full"
-                  data-testid={`post-tag-${index}`}
-                >
-                  <Tag className="w-3 h-3 mr-1" />
-                  {tag}
-                </span>
-              ))}
+            {/* Post Stats */}
+            <div className="flex items-center space-x-4 text-sm text-[#888680] mb-8">
+              <span>{post.view_count} lượt xem</span>
+              <span>{post.like_count} lượt thích</span>
+              <span>{post.comment_count} bình luận</span>
             </div>
           </header>
 
